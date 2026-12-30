@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Career Dashboard | SkillBridge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SB</span>
+            Skill<span>Bridge</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#skill-gap">Skill Gap</a>
+            <a href="#job-market">Job Market</a>
+            <a href="#roadmap">Roadmap</a>
+        </div>
+
+        <a href="index.html" class="nav-button">
+            New Analysis
+        </a>
+
+    </nav>
+
+
+    <main class="dashboard-container"
+          id="dashboardContent">
+
+        <!-- Dashboard Header -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <span class="section-label">
+                    YOUR PERSONALISED CAREER REPORT
+                </span>
+
+                <h1 id="careerTitle">
+                    Career Dashboard
+                </h1>
+
+                <p id="dashboardSubtitle">
+                    Your journey towards career readiness.
+                </p>
+
+            </div>
+
+            <button
+                id="downloadReport"
+                class="secondary-button"
+                type="button"
+            >
+                ↓ Save Report
+            </button>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <span class="stat-icon">◎</span>
+
+                <p>Career Readiness</p>
+
+                <h2 id="readinessScore">--%</h2>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="readinessBar"
+                    ></div>
+                </div>
+
+                <small>Based on required skill coverage</small>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <span class="stat-icon">↗</span>
+
+                <p>Jobs Analysed</p>
+
+                <h2 id="totalJobs">--</h2>
+
+                <small id="platformCount">
+                    Job platforms
+                </small>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <span class="stat-icon">◇</span>
+
+                <p>Missing Career Skills</p>
+
+                <h2 id="missingCount">--</h2>
+
+                <small>Skills to develop</small>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <span class="stat-icon">◷</span>
+
+                <p>Learning Duration</p>
+
+                <h2 id="estimatedWeeks">--</h2>
+
+                <small id="totalLearningHours">
+                    Estimated learning hours
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- Skill Gap Analysis -->
+
+        <section class="dashboard-section"
+                 id="skill-gap">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="section-label">
+                        01 — KNOW YOUR SKILLS
+                    </span>
+
+                    <h2>Skill Gap Analysis</h2>
+
+                    <p>
+                        Compare your existing skills with
+                        your target career requirements.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="skill-grid">
+
+                <article class="panel">
+
+                    <h3 class="success-text">
+                        ✓ Your Existing Skills
+                    </h3>
+
+                    <p>
+                        Skills that match your target career.
+                    </p>
+
+                    <div class="skill-tags"
+                         id="matchedSkills">
+                    </div>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <h3 class="warning-text">
+                        ◇ Skills You Need to Learn
+                    </h3>
+
+                    <p>
+                        Focus on these skills to close your gap.
+                    </p>
+
+                    <div class="skill-tags"
+                         id="missingSkills">
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Job Market Intelligence -->
+
+        <section class="dashboard-section"
+                 id="job-market">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        02 — REAL-WORLD INSIGHTS
+                    </span>
+
+                    <h2>Live Job Market Intelligence</h2>
+
+                    <p>
+                        Discover skills mentioned in actual
+                        job listings for your chosen career.
+                    </p>
+
+                </div>
+
+                <span id="liveStatus"
+                      class="status-badge">
+                    Checking data
+                </span>
+
+            </div>
+
+
+            <div class="market-grid">
+
+                <article class="panel">
+
+                    <h3>Employer Skill Demand</h3>
+
+                    <p>
+                        Percentage of analysed job listings
+                        mentioning each skill.
+                    </p>
+
+                    <div class="chart-legend">
+
+                        <span>
+                            <i class="legend-dot green"></i>
+                            Existing Skill
+                        </span>
+
+                        <span>
+                            <i class="legend-dot orange"></i>
+                            Missing Skill
+                        </span>
+
+                    </div>
+
+                    <div id="skillDemandChart"
+                         class="demand-chart">
+                    </div>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <h3>Job Platform Distribution</h3>
+
+                    <p>
+                        Sources of retrieved job listings.
+                    </p>
+
+                    <div id="platformDistribution"
+                         class="platform-list">
+                    </div>
+
+                    <hr>
+
+                    <h3>Market Skill Gaps</h3>
+
+                    <div id="marketMissingSkills"
+                         class="skill-tags">
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="data-note" id="marketNote">
+                Demand percentages reflect the retrieved
+                job sample, not the entire job market.
+            </p>
+
+        </section>
+
+
+        <!-- Job Opportunities -->
+
+        <section class="dashboard-section"
+                 id="opportunities">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        03 — EXPLORE OPPORTUNITIES
+                    </span>
+
+                    <h2>Relevant Job Opportunities</h2>
+
+                    <p>
+                        Explore job listings related to
+                        your selected career.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="jobListings"
+                 class="jobs-grid">
+            </div>
+
+
+            <div class="panel platform-links">
+
+                <h3>Explore More Opportunities</h3>
+
+                <p>
+                    Browse additional listings directly
+                    on job platforms.
+                </p>
+
+                <div class="platform-buttons">
+
+                    <a
+                        id="linkedinLink"
+                        href="https://www.linkedin.com/jobs/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="secondary-button"
+                    >
+                        LinkedIn Jobs ↗
+                    </a>
+
+                    <a
+                        id="internshalaLink"
+                        href="https://internshala.com/internships/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="secondary-button"
+                    >
+                        Internshala ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI Learning Roadmap -->
+
+        <section class="dashboard-section"
+                 id="roadmap">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        04 — YOUR LEARNING JOURNEY
+                    </span>
+
+                    <h2>Personalised Learning Roadmap</h2>
+
+                    <p id="roadmapSummary">
+                        Your customised learning plan.
+                    </p>
+
+                </div>
+
+                <span class="status-badge"
+                      id="roadmapSource">
+                    Roadmap
+                </span>
+
+            </div>
+
+
+            <div class="panel roadmap-progress-panel">
+
+                <div class="range-heading">
+
+                    <h3>Learning Progress</h3>
+
+                    <span id="learningProgressText">
+                        0% Completed
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        id="learningProgressBar"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+                <small>
+                    Mark each week as completed
+                    to track your learning journey.
+                </small>
+
+            </div>
+
+
+            <div id="roadmapTimeline"
+                 class="roadmap-timeline">
+            </div>
+
+        </section>
+
+
+        <!-- Portfolio Project -->
+
+        <section class="dashboard-section"
+                 id="portfolio">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        05 — PUT YOUR SKILLS INTO PRACTICE
+                    </span>
+
+                    <h2>Recommended Portfolio Project</h2>
+
+                </div>
+
+            </div>
+
+            <article class="project-card">
+
+                <div class="project-icon">◇</div>
+
+                <span class="section-label">
+                    CAPSTONE PROJECT
+                </span>
+
+                <h2 id="projectTitle">
+                    Your Portfolio Project
+                </h2>
+
+                <p id="projectDescription"></p>
+
+                <h3>Skills You Will Apply</h3>
+
+                <div id="projectSkills"
+                     class="skill-tags">
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Career Advice -->
+
+        <section class="dashboard-section"
+                 id="career-advice">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        06 — YOUR NEXT MOVE
+                    </span>
+
+                    <h2>Personalised Career Advice</h2>
+
+                </div>
+
+            </div>
+
+            <article class="advice-card">
+
+                <span class="feature-icon">✦</span>
+
+                <p id="careerAdvice"></p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Final Action -->
+
+        <section class="dashboard-cta">
+
+            <h2>Your Future Starts With Your Next Skill.</h2>
+
+            <p>
+                Keep learning, track your progress
+                and bridge the gap to your dream career.
+            </p>
+
+            <a href="index.html"
+               class="primary-button">
+                Analyse Another Career
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Missing Analysis State -->
+
+    <section id="emptyState"
+             class="empty-state"
+             hidden>
+
+        <h1>No Career Analysis Found</h1>
+
+        <p>
+            Complete your career assessment
+            to view your personalised dashboard.
+        </p>
+
+        <a href="index.html"
+           class="primary-button">
+            Start Career Analysis
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+            SkillBridge
+        </div>
+
+        <p>
+            Bridging education and employment through AI.
+        </p>
+
+        <small>
+            Powered by Gemini AI and JSearch.
+        </small>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

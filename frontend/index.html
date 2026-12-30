@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkillBridge | AI Career Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SB</span>
+            Skill<span>Bridge</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <a href="#analysis" class="nav-button">
+            Get Started
+        </a>
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    ✦ AI-Powered Career Intelligence
+                </div>
+
+                <h1>
+                    Your Skills.<br>
+                    Your Career.<br>
+                    <span>Your Future.</span>
+                </h1>
+
+                <p>
+                    Bridge the gap between what you know
+                    and what employers need.
+                    Discover missing skills, explore real
+                    job opportunities and build your
+                    personalised learning roadmap.
+                </p>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>7</h3>
+                        <p>Career Paths</p>
+                    </div>
+
+                    <div>
+                        <h3>Live</h3>
+                        <p>Job Market Data</p>
+                    </div>
+
+                    <div>
+                        <h3>AI</h3>
+                        <p>Personalised Roadmaps</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Student Input Form -->
+
+            <div class="analysis-card" id="analysis">
+
+                <div class="card-heading">
+                    <span class="card-icon">✦</span>
+
+                    <h2>Discover Your Skill Gaps</h2>
+
+                    <p>
+                        Start building your future today.
+                    </p>
+                </div>
+
+                <form id="analysisForm">
+
+                    <div class="form-group">
+
+                        <label for="career">
+                            Target Career
+                        </label>
+
+                        <select id="career" required>
+
+                            <option value="">
+                                Select your dream career
+                            </option>
+
+                            <option value="Data Analyst">
+                                Data Analyst
+                            </option>
+
+                            <option value="Software Developer">
+                                Software Developer
+                            </option>
+
+                            <option value="Full Stack Developer">
+                                Full Stack Developer
+                            </option>
+
+                            <option value="AI/ML Engineer">
+                                AI/ML Engineer
+                            </option>
+
+                            <option value="Cybersecurity Analyst">
+                                Cybersecurity Analyst
+                            </option>
+
+                            <option value="Cloud Engineer">
+                                Cloud Engineer
+                            </option>
+
+                            <option value="UI/UX Designer">
+                                UI/UX Designer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="skills">
+                            Your Existing Skills
+                        </label>
+
+                        <textarea
+                            id="skills"
+                            rows="4"
+                            placeholder="Example: Python, Excel, HTML, Git"
+                        ></textarea>
+
+                        <small>
+                            Separate your skills with commas.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <div class="range-heading">
+
+                            <label for="hours">
+                                Weekly Learning Time
+                            </label>
+
+                            <span id="hoursValue">
+                                10 hours
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="hours"
+                            min="1"
+                            max="40"
+                            value="10"
+                        >
+
+                        <div class="range-labels">
+                            <span>1 hour</span>
+                            <span>40 hours</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="location">
+                            Preferred Job Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            value="India"
+                            placeholder="Example: Hyderabad, India"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="analyzeBtn"
+                        class="primary-button"
+                    >
+                        ✦ Generate My Career Roadmap
+                    </button>
+
+                    <p
+                        id="errorMessage"
+                        class="error-message"
+                        role="alert"
+                        hidden
+                    ></p>
+
+                </form>
+
+                <p class="secure-note">
+                    Powered by Gemini AI and live job market data
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+
+        <section id="features" class="features-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    SMART CAREER PLANNING
+                </span>
+
+                <h2>Everything You Need to Get Career Ready</h2>
+
+                <p>
+                    Learn the right skills for the right career.
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">◎</div>
+
+                    <h3>Skill Gap Analysis</h3>
+
+                    <p>
+                        Compare your existing skills with
+                        industry requirements and discover
+                        exactly what you need to learn.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">↗</div>
+
+                    <h3>Live Job Intelligence</h3>
+
+                    <p>
+                        Explore real job listings and discover
+                        the skills employers are looking for
+                        in your chosen career.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">✦</div>
+
+                    <h3>AI Learning Roadmap</h3>
+
+                    <p>
+                        Get a personalised weekly learning plan
+                        with resources, practical exercises
+                        and portfolio projects.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+
+        <section id="how-it-works" class="how-section">
+
+            <div class="section-heading">
+                <span class="section-label">
+                    SIMPLE AND PERSONALISED
+                </span>
+
+                <h2>How SkillBridge Works</h2>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Choose Your Career</h3>
+                    <p>Select your desired professional role.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Enter Your Skills</h3>
+                    <p>Tell us what you already know.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Analyse the Market</h3>
+                    <p>Discover real employer skill demands.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">04</span>
+                    <h3>Start Learning</h3>
+                    <p>Follow your personalised AI roadmap.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Loading Overlay -->
+
+    <div
+        id="loadingOverlay"
+        class="loading-overlay"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+
+        <div class="loading-card">
+
+            <div class="spinner"></div>
+
+            <h2>Building Your Future</h2>
+
+            <p id="loadingText">
+                Analysing your existing skills...
+            </p>
+
+            <small>
+                Please wait while we analyse live jobs
+                and generate your personalised roadmap.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+            SkillBridge
+        </div>
+
+        <p>
+            Bridging education and employment through AI.
+        </p>
+
+        <small>
+            Built for students. Powered by AI.
+        </small>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
