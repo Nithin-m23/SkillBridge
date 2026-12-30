@@ -1,0 +1,35 @@
+
+{
+  "Data Analyst": [
+    "Python", "SQL", "Excel", "Statistics",
+    "Power BI", "Tableau", "Data Visualization", "Pandas"
+  ],
+  "Software Developer": [
+    "Python", "Java", "Data Structures",
+    "Algorithms", "Git", "SQL", "REST API",
+    "Problem Solving"
+  ],
+  "Full Stack Developer": [
+    "HTML", "CSS", "JavaScript", "React",
+    "Node.js", "SQL", "Git", "REST API"
+  ],
+  "AI/ML Engineer": [
+    "Python", "Machine Learning", "Deep Learning",
+    "TensorFlow", "PyTorch", "Statistics",
+    "NumPy", "Pandas"
+  ],
+  "Cybersecurity Analyst": [
+    "Networking", "Linux", "Python", "Ethical Hacking",
+    "Cryptography", "Wireshark", "Risk Assessment", "SIEM"
+  ],
+  "Cloud Engineer": [
+    "AWS", "Azure", "Linux", "Docker",
+    "Kubernetes", "Terraform", "Networking", "CI/CD"
+  ],
+  "UI/UX Designer": [
+    "Figma", "Wireframing", "Prototyping",
+    "User Research", "Typography", "Design Systems",
+    "Usability Testing", "Interaction Design"
+  ]
+}
+
