@@ -360,7 +360,7 @@ function renderDashboard(data) {
     renderJobs(market);
 
     renderRoadmap(roadmap);
-
+    initialiseCourses(analysis, market);
     renderProject(roadmap.final_project || {});
 
     setText(
@@ -1056,4 +1056,372 @@ function renderProject(project) {
         project.skills_used
     );
 
+}
+
+// ==========================================
+// PERSONALISED COURSE RECOMMENDATIONS
+// ==========================================
+
+function initialiseCourses(analysis, market) {
+
+    if (!$("courseListings")) return;
+
+    const marketSkills = asArray(
+        market.missing_market_skills
+    ).filter(skill => typeof skill === "string");
+
+    const missingSkills = [
+        ...new Map(
+            [
+                ...asArray(analysis.missing_skills),
+                ...marketSkills
+            ]
+            .filter(skill =>
+                typeof skill === "string" && skill.trim()
+            )
+            .map(skill => [
+                skill.trim().toLowerCase(),
+                skill.trim()
+            ])
+        ).values()
+    ];
+
+    const load = () => loadCourseRecommendations(
+        missingSkills,
+        marketSkills
+    );
+
+    $("courseDifficulty").addEventListener(
+        "change",
+        load
+    );
+
+    $("courseFreeOnly").addEventListener(
+        "change",
+        load
+    );
+
+    $("courseRefresh").addEventListener(
+        "click",
+        load
+    );
+
+    load();
+}
+
+
+let activeCourseRequest = null;
+
+
+async function loadCourseRecommendations(
+    missingSkills,
+    marketSkills
+) {
+
+    if (activeCourseRequest) {
+        activeCourseRequest.abort();
+    }
+
+    const controller = new AbortController();
+
+    activeCourseRequest = controller;
+
+    const container = $("courseListings");
+
+    const refreshButton = $("courseRefresh");
+
+    const timeout = setTimeout(
+        () => controller.abort(),
+        15000
+    );
+
+    container.replaceChildren();
+
+    refreshButton.disabled = true;
+
+    setText("courseTotal", "--");
+    setText("courseFree", "--");
+    setText("courseCoverage", "--");
+    setText("courseUncovered", "");
+
+    setText(
+        "courseStatus",
+        "Finding learning resources for your skill gaps..."
+    );
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/courses`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    missing_skills: missingSkills,
+                    market_skills: marketSkills,
+                    free_only: $("courseFreeOnly").checked,
+                    difficulty: $("courseDifficulty").value
+                }),
+
+                signal: controller.signal
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.error ||
+                "Unable to load courses."
+            );
+        }
+
+        if (activeCourseRequest !== controller) {
+            return;
+        }
+
+        renderCourseRecommendations(
+            result,
+            missingSkills.length
+        );
+
+    } catch (error) {
+
+        if (activeCourseRequest !== controller) {
+            return;
+        }
+
+        console.error("Course API error:", error);
+
+        setText(
+            "courseStatus",
+            "Course recommendations are temporarily unavailable. " +
+            "Please try Refresh Courses. Your career report is unaffected."
+        );
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        if (activeCourseRequest === controller) {
+
+            refreshButton.disabled = false;
+
+            activeCourseRequest = null;
+        }
+    }
+}
+
+
+function renderCourseRecommendations(
+    result,
+    totalMissingSkills
+) {
+
+    const container = $("courseListings");
+
+    container.replaceChildren();
+
+    const courses = asArray(result.recommendations);
+
+    const covered = asArray(result.covered_skills);
+
+    const uncovered = asArray(result.uncovered_skills);
+
+    const coverage = totalMissingSkills
+        ? percentage(
+            Math.round(
+                covered.length / totalMissingSkills * 100
+            )
+        )
+        : 100;
+
+    setText("courseTotal", result.total_courses || 0);
+
+    setText("courseFree", result.free_courses || 0);
+
+    setText("courseCoverage", `${coverage}%`);
+
+    setText(
+        "courseDisclaimer",
+        result.disclaimer ||
+        "Check official providers before enrolling."
+    );
+
+    setText(
+        "courseUncovered",
+        uncovered.length
+            ? "Skills without a matching resource under the current filters: " +
+              uncovered.join(", ")
+            : "All identified skill gaps have matching resources, or no gaps remain."
+    );
+
+    if (!courses.length) {
+
+        setText(
+            "courseStatus",
+            totalMissingSkills === 0
+                ? "Great work! No missing skills were identified."
+                : "No matching courses found. Try changing your filters."
+        );
+
+        return;
+    }
+
+    setText(
+        "courseStatus",
+        `${courses.length} learning resources matched to your skill gaps.`
+    );
+
+    courses.forEach(course => {
+
+        const card = createElement(
+            "article",
+            "course-card"
+        );
+
+        const header = createElement(
+            "div",
+            "course-card-header"
+        );
+
+        header.appendChild(
+            createElement(
+                "span",
+                "job-platform",
+                course.provider || "Learning Provider"
+            )
+        );
+
+        header.appendChild(
+            createElement(
+                "span",
+                course.free_learning
+                    ? "course-cost free"
+                    : "course-cost",
+                course.free_learning
+                    ? "Free Learning"
+                    : "Check Pricing"
+            )
+        );
+
+        card.appendChild(header);
+
+        card.appendChild(
+            createElement(
+                "h3",
+                "",
+                course.title || "Learning Resource"
+            )
+        );
+
+        const tags = createElement(
+            "div",
+            "skill-tags"
+        );
+
+        renderTags(
+            tags,
+            course.matched_skills,
+            "",
+            "Relevant learning resource"
+        );
+
+        card.appendChild(tags);
+
+        const details = createElement(
+            "div",
+            "course-details"
+        );
+
+        const fields = [
+            ["Difficulty", course.difficulty],
+            ["Duration", course.duration],
+            ["Cost", course.cost],
+            ["Certificate", course.certificate]
+        ];
+
+        fields.forEach(([label, value]) => {
+
+            const row = createElement(
+                "div",
+                "course-detail"
+            );
+
+            row.appendChild(
+                createElement("strong", "", label)
+            );
+
+            row.appendChild(
+                createElement(
+                    "span",
+                    "",
+                    value || "Check provider"
+                )
+            );
+
+            details.appendChild(row);
+        });
+
+        card.appendChild(details);
+
+        const priority = asArray(
+            course.market_priority_skills
+        );
+
+        if (priority.length) {
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    "course-priority",
+                    "Market priority: " + priority.join(", ")
+                )
+            );
+        }
+
+        card.appendChild(
+            createElement(
+                "p",
+                "course-reason",
+                course.recommendation_reason || ""
+            )
+        );
+
+        card.appendChild(
+            createElement(
+                "small",
+                "course-verification",
+                course.verified === true
+                    ? "Provider information previously checked"
+                    : "Verification pending"
+            )
+        );
+
+        const url = safeUrl(course.url);
+
+        if (url) {
+
+            const link = createElement(
+                "a",
+                "apply-button course-link",
+                "Explore Learning Resource"
+            );
+
+            link.href = url;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            card.appendChild(link);
+        }
+
+        container.appendChild(card);
+    });
 }

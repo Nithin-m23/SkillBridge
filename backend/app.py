@@ -5,6 +5,7 @@ from flask_cors import CORS
 import os
 import json
 from pathlib import Path
+from course_recommender import recommend_courses
 
 from skill_analyzer import analyze_skills
 from job_analyzer import analyze_jobs
@@ -156,6 +157,73 @@ def analyze():
             "error": "Analysis failed. Please try again."
         }), 500
 
+
+@app.route("/api/courses", methods=["POST"])
+def get_course_recommendations():
+    try:
+        data = request.get_json(silent=True)
+
+        if not isinstance(data, dict):
+            return jsonify({
+                "success": False,
+                "error": "Invalid request data"
+            }), 400
+
+        missing_skills = data.get("missing_skills", [])
+        market_skills = data.get("market_skills", [])
+        free_only = data.get("free_only", False)
+        difficulty = data.get("difficulty", "All")
+
+        if not isinstance(missing_skills, list) or not all(
+            isinstance(skill, str)
+            for skill in missing_skills
+        ):
+            return jsonify({
+                "success": False,
+                "error": "missing_skills must be a list of strings"
+            }), 400
+
+        if not isinstance(market_skills, list) or not all(
+            isinstance(skill, str)
+            for skill in market_skills
+        ):
+            return jsonify({
+                "success": False,
+                "error": "market_skills must be a list of strings"
+            }), 400
+
+        if not isinstance(free_only, bool):
+            return jsonify({
+                "success": False,
+                "error": "free_only must be a boolean"
+            }), 400
+
+        if difficulty not in [
+            "All", "Beginner", "Intermediate", "Advanced"
+        ]:
+            return jsonify({
+                "success": False,
+                "error": "Invalid difficulty level"
+            }), 400
+
+        result = recommend_courses(
+            missing_skills=missing_skills,
+            market_skills=market_skills,
+            free_only=free_only,
+            difficulty=difficulty
+        )
+
+        return jsonify(result), 200
+
+    except Exception:
+        app.logger.exception(
+            "Course recommendation failed"
+        )
+
+        return jsonify({
+            "success": False,
+            "error": "Course recommendations temporarily unavailable"
+        }), 500
 
 if __name__ == "__main__":
     app.run(

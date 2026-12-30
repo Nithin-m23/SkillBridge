@@ -27,6 +27,7 @@
             <a href="#skill-gap">Skill Gap</a>
             <a href="#job-market">Job Market</a>
             <a href="#roadmap">Roadmap</a>
+            <a href="#courses">Courses</a>
         </div>
 
         <a href="index.html" class="nav-button">
@@ -427,6 +428,103 @@
 
         </section>
 
+        
+<!-- Personalised Course Recommendations -->
+
+<section class="dashboard-section" id="courses">
+
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="section-label">
+                05 - UPGRADE YOUR SKILLS
+            </span>
+
+            <h2>Recommended Courses</h2>
+
+            <p>
+                Personalised learning resources based on
+                your skill gaps and job market demand.
+            </p>
+        </div>
+
+        <span class="status-badge">
+            Curated Learning Resources
+        </span>
+    </div>
+
+    <div class="course-stats">
+
+        <article class="stat-card">
+            <p>Recommended Courses</p>
+            <h2 id="courseTotal">--</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Free Learning Options</p>
+            <h2 id="courseFree">--</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Skill Gap Coverage</p>
+            <h2 id="courseCoverage">--</h2>
+        </article>
+
+    </div>
+
+    <div class="panel course-filters">
+
+        <div class="course-filter-group">
+
+            <label for="courseDifficulty">
+                Difficulty Level
+            </label>
+
+            <select id="courseDifficulty">
+                <option value="All">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+
+        </div>
+
+        <label class="course-checkbox">
+            <input type="checkbox" id="courseFreeOnly">
+            Free learning only
+        </label>
+
+        <button
+            type="button"
+            id="courseRefresh"
+            class="secondary-button"
+        >
+            Refresh Courses
+        </button>
+
+    </div>
+
+    <p id="courseStatus"
+       class="data-note"
+       role="status"
+       aria-live="polite">
+        Loading personalised course recommendations...
+    </p>
+
+    <div id="courseListings"
+         class="course-grid">
+    </div>
+
+    <p id="courseUncovered"
+       class="data-note">
+    </p>
+
+    <p class="data-note" id="courseDisclaimer">
+        Course availability, pricing and certification
+        conditions may change. Check the official
+        provider before enrolling.
+    </p>
+
+</section>
 
         <!-- Portfolio Project -->
 
@@ -438,7 +536,7 @@
                 <div>
 
                     <span class="section-label">
-                        05 — PUT YOUR SKILLS INTO PRACTICE
+                        06 — PUT YOUR SKILLS INTO PRACTICE
                     </span>
 
                     <h2>Recommended Portfolio Project</h2>
@@ -482,7 +580,7 @@
                 <div>
 
                     <span class="section-label">
-                        06 — YOUR NEXT MOVE
+                        07 — YOUR NEXT MOVE
                     </span>
 
                     <h2>Personalised Career Advice</h2>
