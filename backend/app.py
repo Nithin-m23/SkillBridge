@@ -1,7 +1,8 @@
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
+import os
 import json
 from pathlib import Path
 
@@ -9,24 +10,43 @@ from skill_analyzer import analyze_skills
 from job_analyzer import analyze_jobs
 from roadmap_generator import generate_roadmap
 
-app = Flask(__name__)
-CORS(app)
 
-DATA_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "career_skills.json"
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+DATA_PATH = BASE_DIR / "data" / "career_skills.json"
+
+
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIR),
+    static_url_path=""
 )
 
+CORS(app)
 
+
+# Serve frontend homepage
 @app.route("/", methods=["GET"])
 def home():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+# Serve dashboard
+@app.route("/dashboard.html", methods=["GET"])
+def dashboard():
+    return send_from_directory(FRONTEND_DIR, "dashboard.html")
+
+
+# API health check
+@app.route("/api/health", methods=["GET"])
+def health():
     return jsonify({
         "message": "SkillBridge API is running",
         "status": "success"
     })
 
 
+# Get available careers
 @app.route("/api/careers", methods=["GET"])
 def get_careers():
 
@@ -38,6 +58,7 @@ def get_careers():
     })
 
 
+# Main analysis endpoint
 @app.route("/api/analyze", methods=["POST"])
 def analyze():
 
@@ -138,7 +159,7 @@ def analyze():
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
